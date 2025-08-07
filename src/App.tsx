@@ -108,10 +108,22 @@ function App() {
 
           <form.Field
             name="usdAmount"
+            validators={{
+              onChange: ({ value }) => {
+                if (!value || value < 0) {
+                  return "Enter a valid amount";
+                }
+              },
+            }}
             children={(field) => (
               <div className="grid mb-4">
                 <label htmlFor={field.name}>USD amount</label>
                 <input
+                  className={`${
+                    field.state.meta.errors.length
+                      ? "border-red-500 focus:ring-red-500"
+                      : ""
+                  }`}
                   type="number"
                   id={field.name}
                   name={field.name}
