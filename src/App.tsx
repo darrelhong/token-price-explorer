@@ -5,9 +5,11 @@ import { useGetAssetErc20, useGetAssetPriceInfo } from "./queries";
 const defaultFormValues: {
   sourceToken: SupportedSymbol;
   targetToken: SupportedSymbol;
+  usdAmount: number;
 } = {
   sourceToken: "USDC",
   targetToken: "USDT",
+  usdAmount: 1000,
 };
 
 function App() {
@@ -36,6 +38,8 @@ function App() {
     chainId: SUPPORTED_TOKENS_MAP[targetToken].chainId,
     assetTokenAddress: targetTokenQuery.data?.address,
   });
+
+  const usdAmount = useStore(form.store, (state) => state.values.usdAmount);
 
   return (
     <>
@@ -96,6 +100,25 @@ function App() {
                     )
                   )}
                 </select>
+              </div>
+            )}
+          />
+
+          <form.Field
+            name="usdAmount"
+            children={(field) => (
+              <div>
+                <label htmlFor={field.name}>USD Amount</label>
+                <input
+                  type="number"
+                  id={field.name}
+                  name={field.name}
+                  value={field.state.value}
+                  onBlur={field.handleBlur}
+                  onChange={(e) =>
+                    field.handleChange(e.target.valueAsNumber)
+                  }
+                />
               </div>
             )}
           />
