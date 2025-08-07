@@ -43,8 +43,8 @@ function App() {
 
   return (
     <>
-      <div>
-        <h1>Token Price Explorer</h1>
+      <div className="container mx-auto p-4">
+        <h1 className="text-2xl font-bold mb-4">Token Price Explorer</h1>
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -52,63 +52,65 @@ function App() {
             form.handleSubmit();
           }}
         >
-          <form.Field
-            name="sourceToken"
-            children={(field) => (
-              <div>
-                <label htmlFor={field.name}>Source Token</label>
-                <select
-                  id={field.name}
-                  name={field.name}
-                  value={field.state.value}
-                  onBlur={field.handleBlur}
-                  onChange={(e) =>
-                    field.handleChange(e.target.value as SupportedSymbol)
-                  }
-                >
-                  {Object.entries(SUPPORTED_TOKENS_MAP).map(
-                    ([symbol, token]) => (
-                      <option key={symbol} value={symbol}>
-                        {token.symbol} ({token.chainName})
-                      </option>
-                    )
-                  )}
-                </select>
-              </div>
-            )}
-          />
+          <div className="grid grid-cols-2 gap-4 mb-6">
+            <form.Field
+              name="sourceToken"
+              children={(field) => (
+                <div className="grid">
+                  <label htmlFor={field.name}>Source token</label>
+                  <select
+                    id={field.name}
+                    name={field.name}
+                    value={field.state.value}
+                    onBlur={field.handleBlur}
+                    onChange={(e) =>
+                      field.handleChange(e.target.value as SupportedSymbol)
+                    }
+                  >
+                    {Object.entries(SUPPORTED_TOKENS_MAP).map(
+                      ([symbol, token]) => (
+                        <option key={symbol} value={symbol}>
+                          {token.symbol} ({token.chainName})
+                        </option>
+                      )
+                    )}
+                  </select>
+                </div>
+              )}
+            />
 
-          <form.Field
-            name="targetToken"
-            children={(field) => (
-              <div>
-                <label htmlFor={field.name}>Target Token</label>
-                <select
-                  id={field.name}
-                  name={field.name}
-                  value={field.state.value}
-                  onBlur={field.handleBlur}
-                  onChange={(e) =>
-                    field.handleChange(e.target.value as SupportedSymbol)
-                  }
-                >
-                  {Object.entries(SUPPORTED_TOKENS_MAP).map(
-                    ([symbol, token]) => (
-                      <option key={symbol} value={symbol}>
-                        {token.symbol} ({token.chainName})
-                      </option>
-                    )
-                  )}
-                </select>
-              </div>
-            )}
-          />
+            <form.Field
+              name="targetToken"
+              children={(field) => (
+                <div className="grid">
+                  <label htmlFor={field.name}>Target token</label>
+                  <select
+                    id={field.name}
+                    name={field.name}
+                    value={field.state.value}
+                    onBlur={field.handleBlur}
+                    onChange={(e) =>
+                      field.handleChange(e.target.value as SupportedSymbol)
+                    }
+                  >
+                    {Object.entries(SUPPORTED_TOKENS_MAP).map(
+                      ([symbol, token]) => (
+                        <option key={symbol} value={symbol}>
+                          {token.symbol} ({token.chainName})
+                        </option>
+                      )
+                    )}
+                  </select>
+                </div>
+              )}
+            />
+          </div>
 
           <form.Field
             name="usdAmount"
             children={(field) => (
-              <div>
-                <label htmlFor={field.name}>USD Amount</label>
+              <div className="grid mb-4">
+                <label htmlFor={field.name}>USD amount</label>
                 <input
                   type="number"
                   id={field.name}
@@ -122,9 +124,9 @@ function App() {
           />
         </form>
 
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <h4>Source token: {sourceToken}</h4>
+        <div className="grid grid-cols-2 gap-4 mb-4">
+          <div className="rounded-md bg-zinc-200 p-4">
+            <h4 className="text-md font-bold">{sourceToken}</h4>
             {sourceTokenPriceQuery.isPending ? (
               <p>Loading price...</p>
             ) : sourceTokenPriceQuery.isError ? (
@@ -132,17 +134,15 @@ function App() {
             ) : sourceTokenPriceQuery.data ? (
               <div>
                 <p>
-                  Price: ${sourceTokenPriceQuery.data.unitPrice} per{" "}
-                  {sourceToken}
+                  Rate: ${sourceTokenPriceQuery.data.unitPrice.toLocaleString()}{" "}
+                  per {sourceToken}
                 </p>
-                <p>
-                  <strong>
-                    ${usdAmount} ={" "}
-                    {(usdAmount / sourceTokenPriceQuery.data.unitPrice).toFixed(
-                      6
-                    )}{" "}
-                    {sourceToken}
-                  </strong>
+                <p className="font-medium">
+                  Amount: ${usdAmount} ={" "}
+                  {(usdAmount / sourceTokenPriceQuery.data.unitPrice).toFixed(
+                    6
+                  )}{" "}
+                  {sourceToken}
                 </p>
               </div>
             ) : (
@@ -150,8 +150,8 @@ function App() {
             )}
           </div>
 
-          <div>
-            <h4>Target token: {targetToken}</h4>
+          <div className="rounded-md bg-zinc-200 p-4">
+            <h4 className="text-md font-bold">{targetToken}</h4>
             {targetTokenPriceQuery.isPending ? (
               <p>Loading price...</p>
             ) : targetTokenPriceQuery.isError ? (
@@ -159,18 +159,15 @@ function App() {
             ) : targetTokenPriceQuery.data ? (
               <div>
                 <p>
-                  Price: $
-                  {targetTokenPriceQuery.data.unitPrice.toLocaleString()} per{" "}
-                  {targetToken}
+                  Rate: ${targetTokenPriceQuery.data.unitPrice.toLocaleString()}{" "}
+                  per {targetToken}
                 </p>
-                <p>
-                  <strong>
-                    ${usdAmount} ={" "}
-                    {(usdAmount / targetTokenPriceQuery.data.unitPrice).toFixed(
-                      6
-                    )}{" "}
-                    {targetToken}
-                  </strong>
+                <p className="font-medium">
+                  Amount: ${usdAmount} ={" "}
+                  {(usdAmount / targetTokenPriceQuery.data.unitPrice).toFixed(
+                    6
+                  )}{" "}
+                  {targetToken}
                 </p>
               </div>
             ) : (
@@ -180,27 +177,29 @@ function App() {
         </div>
 
         {/* Exchange Rate Comparison */}
-        {sourceTokenPriceQuery.data && targetTokenPriceQuery.data && (
-          <div>
-            <h3>Exchange Rate</h3>
-            <p>
-              1 {sourceToken} ={" "}
-              {(
-                sourceTokenPriceQuery.data.unitPrice /
-                targetTokenPriceQuery.data.unitPrice
-              ).toFixed(6)}{" "}
-              {targetToken}
-            </p>
-            <p>
-              1 {targetToken} ={" "}
-              {(
-                targetTokenPriceQuery.data.unitPrice /
-                sourceTokenPriceQuery.data.unitPrice
-              ).toFixed(6)}{" "}
-              {sourceToken}
-            </p>
-          </div>
-        )}
+        <div className="p-4 bg-amber-100 rounded-md">
+          {sourceTokenPriceQuery.data && targetTokenPriceQuery.data && (
+            <>
+              <h3 className="text-lg font-bold">Exchange Rate</h3>
+              <p>
+                1 {sourceToken} ={" "}
+                {(
+                  sourceTokenPriceQuery.data.unitPrice /
+                  targetTokenPriceQuery.data.unitPrice
+                ).toFixed(6)}{" "}
+                {targetToken}
+              </p>
+              <p>
+                1 {targetToken} ={" "}
+                {(
+                  targetTokenPriceQuery.data.unitPrice /
+                  sourceTokenPriceQuery.data.unitPrice
+                ).toFixed(6)}{" "}
+                {sourceToken}
+              </p>
+            </>
+          )}
+        </div>
       </div>
     </>
   );
