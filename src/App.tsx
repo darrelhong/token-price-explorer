@@ -115,14 +115,92 @@ function App() {
                   name={field.name}
                   value={field.state.value}
                   onBlur={field.handleBlur}
-                  onChange={(e) =>
-                    field.handleChange(e.target.valueAsNumber)
-                  }
+                  onChange={(e) => field.handleChange(e.target.valueAsNumber)}
                 />
               </div>
             )}
           />
         </form>
+
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <h4>Source token: {sourceToken}</h4>
+            {sourceTokenPriceQuery.isPending ? (
+              <p>Loading price...</p>
+            ) : sourceTokenPriceQuery.isError ? (
+              <p>Error loading price</p>
+            ) : sourceTokenPriceQuery.data ? (
+              <div>
+                <p>
+                  Price: ${sourceTokenPriceQuery.data.unitPrice} per{" "}
+                  {sourceToken}
+                </p>
+                <p>
+                  <strong>
+                    ${usdAmount} ={" "}
+                    {(usdAmount / sourceTokenPriceQuery.data.unitPrice).toFixed(
+                      6
+                    )}{" "}
+                    {sourceToken}
+                  </strong>
+                </p>
+              </div>
+            ) : (
+              <p>No price data available</p>
+            )}
+          </div>
+
+          <div>
+            <h4>Target token: {targetToken}</h4>
+            {targetTokenPriceQuery.isPending ? (
+              <p>Loading price...</p>
+            ) : targetTokenPriceQuery.isError ? (
+              <p>Error loading price</p>
+            ) : targetTokenPriceQuery.data ? (
+              <div>
+                <p>
+                  Price: $
+                  {targetTokenPriceQuery.data.unitPrice.toLocaleString()} per{" "}
+                  {targetToken}
+                </p>
+                <p>
+                  <strong>
+                    ${usdAmount} ={" "}
+                    {(usdAmount / targetTokenPriceQuery.data.unitPrice).toFixed(
+                      6
+                    )}{" "}
+                    {targetToken}
+                  </strong>
+                </p>
+              </div>
+            ) : (
+              <p>No price data available</p>
+            )}
+          </div>
+        </div>
+
+        {/* Exchange Rate Comparison */}
+        {sourceTokenPriceQuery.data && targetTokenPriceQuery.data && (
+          <div>
+            <h3>Exchange Rate</h3>
+            <p>
+              1 {sourceToken} ={" "}
+              {(
+                sourceTokenPriceQuery.data.unitPrice /
+                targetTokenPriceQuery.data.unitPrice
+              ).toFixed(6)}{" "}
+              {targetToken}
+            </p>
+            <p>
+              1 {targetToken} ={" "}
+              {(
+                targetTokenPriceQuery.data.unitPrice /
+                sourceTokenPriceQuery.data.unitPrice
+              ).toFixed(6)}{" "}
+              {sourceToken}
+            </p>
+          </div>
+        )}
       </div>
     </>
   );
