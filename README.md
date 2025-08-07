@@ -1,3 +1,41 @@
+# Token Price Explorer
+
+## Requirements
+
+- Node.js >= 20.19.4
+
+## Run
+
+```
+npm install
+npm run dev
+```
+
+## Stack
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS (with forms plugin)
+  - Ease of setup and use
+- Tanstack Query
+  - quintessential data fetching library for React
+- Tanstack Form
+  - opinionated form library that works well with Tanstack Query
+
+## Implementation Notes
+
+Used native HTML elements as much as possible to avoid unnecessary complexity.
+
+Controlled form inputs using Tanstack Form, which provides a simple API for reactivity and validation.
+
+All form values are type-safe so it is clear what data is being handled.
+
+Made useGetAssetPriceInfo a dependent query so that it only runs when a valid token is selected.
+
+Token options is hardcoded for simplicity, expanded to a async dynamic list easily with Tanstack Query.
+
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
@@ -66,4 +104,8 @@ export default tseslint.config([
     },
   },
 ]);
+```
+
+```
+
 ```
