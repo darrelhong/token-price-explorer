@@ -137,13 +137,15 @@ function App() {
                   Rate: ${sourceTokenPriceQuery.data.unitPrice.toLocaleString()}{" "}
                   per {sourceToken}
                 </p>
-                <p className="font-medium">
-                  Amount: ${usdAmount} ={" "}
-                  {(usdAmount / sourceTokenPriceQuery.data.unitPrice).toFixed(
-                    6
-                  )}{" "}
-                  {sourceToken}
-                </p>
+                {usdAmount > 0 && (
+                  <p className="font-medium">
+                    Amount: ${usdAmount} ={" "}
+                    {(usdAmount / sourceTokenPriceQuery.data.unitPrice).toFixed(
+                      6
+                    )}{" "}
+                    {sourceToken}
+                  </p>
+                )}
               </div>
             ) : (
               <p>No price data available</p>
@@ -162,13 +164,15 @@ function App() {
                   Rate: ${targetTokenPriceQuery.data.unitPrice.toLocaleString()}{" "}
                   per {targetToken}
                 </p>
-                <p className="font-medium">
-                  Amount: ${usdAmount} ={" "}
-                  {(usdAmount / targetTokenPriceQuery.data.unitPrice).toFixed(
-                    6
-                  )}{" "}
-                  {targetToken}
-                </p>
+                {usdAmount > 0 && (
+                  <p className="font-medium">
+                    Amount: ${usdAmount} ={" "}
+                    {(usdAmount / targetTokenPriceQuery.data.unitPrice).toFixed(
+                      6
+                    )}{" "}
+                    {targetToken}
+                  </p>
+                )}
               </div>
             ) : (
               <p>No price data available</p>
