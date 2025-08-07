@@ -1,5 +1,6 @@
-import { useForm } from "@tanstack/react-form";
+import { useForm, useStore } from "@tanstack/react-form";
 import { type SupportedSymbol, SUPPORTED_TOKENS_MAP } from "./constants/tokens";
+import { useGetAssetErc20, useGetAssetPriceInfo } from "./queries";
 
 const defaultFormValues: {
   sourceToken: SupportedSymbol;
@@ -12,6 +13,28 @@ const defaultFormValues: {
 function App() {
   const form = useForm({
     defaultValues: defaultFormValues,
+  });
+
+  const sourceToken = useStore(form.store, (state) => state.values.sourceToken);
+  const sourceTokenQuery = useGetAssetErc20({
+    chainId: SUPPORTED_TOKENS_MAP[sourceToken].chainId,
+    symbol: sourceToken,
+  });
+
+  const targetToken = useStore(form.store, (state) => state.values.targetToken);
+  const targetTokenQuery = useGetAssetErc20({
+    chainId: SUPPORTED_TOKENS_MAP[targetToken].chainId,
+    symbol: targetToken,
+  });
+
+  const sourceTokenPriceQuery = useGetAssetPriceInfo({
+    chainId: SUPPORTED_TOKENS_MAP[sourceToken].chainId,
+    assetTokenAddress: sourceTokenQuery.data?.address,
+  });
+
+  const targetTokenPriceQuery = useGetAssetPriceInfo({
+    chainId: SUPPORTED_TOKENS_MAP[targetToken].chainId,
+    assetTokenAddress: targetTokenQuery.data?.address,
   });
 
   return (
